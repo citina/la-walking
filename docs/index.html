@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/walk-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="LA Walking">
 <script src="home.js" data-app="LA Walking" defer></script>
-<!-- Visit counts: GoatCounter, no cookies; the note at the end of the page says so. It comes after home.js, which sets what it records. -->
+<!-- Visit counts: GoatCounter, no cookies. It comes after home.js, which sets what it records. -->
 <script data-goatcounter="https://citina.goatcounter.com/count" defer src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,11 +90,34 @@
   .mast a{color:inherit}
   .mast .site{white-space:nowrap}
   .mast .here{color:var(--ink)}
+  .mast .msites{display:none}
   .mast .upd:empty+.dot{display:none}   /* no date until the data loads */
   h1{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;font-weight:700;font-size:clamp(44px,8vw,66px);
      line-height:.92;margin:20px 0 12px;text-wrap:balance}
   .lede{font-size:18.5px;line-height:1.5;color:var(--ink-2);max-width:var(--measure);margin:0}
   .intro{margin:0 0 22px}
+  .howto{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font-size:16px;line-height:1.4;color:var(--ink-2)}
+  .howto-lab{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .howto ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;counter-reset:step}
+  .howto li{counter-increment:step;position:relative;padding-left:28px}
+  .howto li::before{content:counter(step);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--plane);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;line-height:20px;text-align:center}
+  .howto b{color:var(--ink);font-weight:600}
+  @media (max-width:700px){ .howto{flex-direction:column;gap:8px} .howto ol{flex-direction:column;gap:6px} }
+  /* the sections under the map, the summary and the method, are closed rows: the eyebrow and headline, opened with a tap */
+  section.secfold{margin-top:0;padding-top:0}
+  #summary{margin-top:56px}
+  section.secfold + section:not(.secfold){margin-top:56px}
+  .secfold>details>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:22px 0}
+  .secfold>details>summary::-webkit-details-marker{display:none}
+  .secfold>details>summary>*{grid-column:1}
+  .secfold>details>summary h2{margin:8px 0 0}
+  .secfold>details>summary h2:empty{display:none}
+  .secfold>details>summary::after{content:"+";grid-column:2;grid-row:1/span 2;color:var(--ink-2);font-size:28px;line-height:1}
+  .secfold>details[open]>summary::after{content:"−"}
+  .secfold>details[open]>summary{padding-bottom:14px}
+  .secfold>details[open]{padding-bottom:28px}
+  @media (max-width:560px){ .secfold>details>summary h2{font-size:26px} .secfold>details>summary{padding:18px 0} }
   h2{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1.02;margin:8px 0 14px;text-wrap:balance}
   p{max-width:var(--measure);margin:0 0 14px}
   .code{display:inline-flex;gap:10px;align-items:center;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -109,8 +132,9 @@
   .note.end{margin-top:40px;max-width:none}
   /* about this page, with the sister sites */
   .about{margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2)}
-  .sibs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 0}
-  @media (max-width:640px){ .sibs{grid-template-columns:minmax(0,1fr)} }
+  .sibs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 0}
+  @media (max-width:1100px){ .sibs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:620px){ .sibs{grid-template-columns:minmax(0,1fr)} }
   .sib{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none}
   .sib:hover{border-color:var(--ink-3)}
   .sib-name{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;font-weight:700;font-size:26px;line-height:1.05;color:var(--ink)}
@@ -154,11 +178,17 @@
   @media (max-width:560px){
     main{padding-top:16px}
     h1{margin:14px 0 8px}
-    /* "About" stays top right while the site names wrap, and the date gets its own line under them */
-    .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+    /* the site names become one "More sites" link to their cards at the end (this page's name is the title right
+       below), and the date and "About" share the top line */
+    .mast .other,.mast .here{display:none} .mast .msites{display:inline}
+    .mast{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:start}
     .mast .end{display:contents}
-    .mast .end a{grid-area:1/2}
-    .mast .upd{grid-area:2/1}
+    .mast .end a{grid-area:1/3}
+    /* the date sits left of "About" on the top line; "Add to Home Screen" (home.js puts it in a row with the date)
+       gets the line below to itself, on the right */
+    .mast .upd{grid-area:1/2}
+    nav.mast .hs-row{display:contents}
+    nav.mast .hs-row .hs-btn{grid-area:2/1/3/4;justify-self:end;margin:4px 0 0}
     .mast .upd:empty,.mast .dot{display:none}
     .locbtn{padding:0 10px;gap:6px}
     .findbar{column-gap:8px}
@@ -170,6 +200,8 @@
     .chips.layers>*{flex:none}
     .chips.layers::after{content:"";flex:0 0 6px}
   }
+  /* the smallest phones (320px): tighter letters, so "More sites", the date and "About" still fit on one line */
+  @media (max-width:360px){ .mast{letter-spacing:.06em;column-gap:10px} }
   .searchbox{position:relative;flex:1 1 260px;max-width:420px}
   .searchbox>svg{position:absolute;left:11px;top:12px;width:16px;height:16px;color:var(--ink-2);pointer-events:none}
   .searchbox input{font:16px "Barlow",system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--edge);
@@ -264,7 +296,7 @@
   .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
   .zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--edge);background:#fcfcfb;color:#14140f;
                font:600 18px/1 "Barlow",sans-serif;cursor:pointer}
-  .zoom button.fit{font-size:12px;font-family:"IBM Plex Mono",monospace}
+  .zoom button.fit{display:grid;place-items:center} .zoom button.fit svg{width:16px;height:16px}
   .zoom button.north svg{width:20px;height:20px;margin:0 auto}   /* its needle turns with the map */
   .maptag{position:absolute;bottom:6px;font-size:12px;padding:1px 6px;border-radius:4px;color:#56554f;background:rgba(252,252,251,.88)}
   .maptag a{color:inherit}
@@ -362,11 +394,17 @@
 
 <body>
 <main>
-  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="https://citina.github.io/la-streets/">USC Street Parking</a> · <a class="site" href="https://citina.github.io/la-streets/streets/">LA Street Parking</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <span class="site here" aria-current="page">LA Walking</span></span><span class="end"><span class="upd" id="upd"></span><span class="dot"> · </span><a href="#about">About</a></span></nav>
+  <nav class="mast" aria-label="Sister sites"><span><span class="other"><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="https://citina.github.io/la-streets/">USC Street Parking</a> · <a class="site" href="https://citina.github.io/la-streets/streets/">LA Street Parking</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · </span><span class="site here" aria-current="page">LA Walking</span><span class="msites"><a class="site" href="#sibs" id="moreSites">More sites ↓</a></span></span><span class="end"><span class="upd" id="upd"></span><span class="dot"> · </span><a href="#about">About</a></span></nav>
 
   <div class="intro">
     <h1>LA Walking</h1>
-    <p class="lede">Pick a spot in Los Angeles to see what gets reported to police around it, and how often people walking are hit by cars there. <a href="#summary" id="sumLink" hidden>See the citywide summary</a></p>
+    <div class="howto"><span class="howto-lab">How to use</span>
+      <ol>
+        <li>Enter an address or place, use <b>Near me</b>, or pick a neighborhood on the map</li>
+        <li>Tap a spot</li>
+        <li>See what gets reported to police around it, and how often people walking are hit by cars</li>
+      </ol>
+    </div>
   </div>
 
   <div class="explorer">
@@ -404,7 +442,7 @@
       </div>
 
       <div class="mapwrap" id="mapwrap">
-        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" class="fit" aria-label="Show all of Los Angeles">LA</button><button id="znorth" class="north" aria-label="Turn the map back to north up" title="Turn north back up" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 13.6 10H6.4Z" fill="var(--sign-red)"/><path d="M10 18.5 6.4 10h7.2Z" fill="currentColor" fill-opacity=".4"/></svg></button></div>
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" class="fit" aria-label="Show all of Los Angeles" title="Show all of Los Angeles"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="znorth" class="north" aria-label="Turn the map back to north up" title="Turn north back up" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 13.6 10H6.4Z" fill="var(--sign-red)"/><path d="M10 18.5 6.4 10h7.2Z" fill="currentColor" fill-opacity=".4"/></svg></button></div>
         <span class="maptag hint" id="hint" hidden>Pick a neighborhood<span class="wide"> to zoom in</span></span>
         <span class="maptag hint" id="hoodTag" hidden></span>
         <span class="maptag r">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · neighborhoods: LA Times</span>
@@ -422,11 +460,11 @@
   </div>
 
   <!-- the City as a whole, filled in from index.json's summary once it loads -->
-  <section id="summary">
-    <div class="code"><b>Summary</b> Walking in Los Angeles</div>
+  <section id="summary" class="secfold"><details>
+    <summary><div class="code"><b>Summary</b> Walking in Los Angeles</div>
+    <h2 id="sumTitle"></h2></summary>
     <p class="sum-p" id="sumWait">The summary shows once the City's data loads.</p>
     <div id="sum" hidden>
-      <h2 id="sumTitle"></h2>
       <p class="fig-lead" id="sumLead"></p>
       <div class="stats" id="sumStats"></div>
 
@@ -467,11 +505,11 @@
       </div>
       <p class="note" style="margin-top:28px">The page starts in January 2025, when LAPD's new records system is complete. LAPD's earlier crime records count differently (one crime per report, where the new ones count every offense), and 2024 is split between the two, so earlier years can't be set beside these. These are crashes and police reports, not a count of everyone who walks or of everything that happens. Busy places have more of both partly because more people are there; nothing here is adjusted for foot traffic. Police reports also depend on where police patrol and on who calls.</p>
     </div>
-  </section>
+  </details></section>
 
-  <section id="method">
-    <div class="code"><b>Method</b> How this was measured</div>
-    <h2>How this was measured, and what it can't tell you</h2>
+  <section id="method" class="secfold"><details>
+    <summary><div class="code"><b>Method</b> How this was measured</div>
+    <h2>How this was measured, and what it can't tell you</h2></summary>
     <!-- one row per topic, all closed; Sources is always last -->
     <div class="method">
       <details><summary>The circle</summary>
@@ -501,12 +539,12 @@
           <li>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, loaded from openstreetmap.org</li>
         </ul></details>
     </div>
-  </section>
+  </details></section>
 
   <section id="about">
     <div class="code"><b>About</b> This page</div>
     <p class="about">Made by Citina Liang with Claude Code in less than a week. The page updates itself weekly. All sources are from official public data. <a href="https://www.linkedin.com/in/citina/">LinkedIn</a> · <a href="https://github.com/citina/la-walking">GitHub</a> · <a href="mailto:citina.liang@gmail.com">citina.liang@gmail.com</a></p>
-    <div class="sibs">
+    <div class="sibs" id="sibs">
       <a class="sib" href="https://citina.github.io/la-streets/streets/"><div class="sib-name">LA Street Parking</div><div class="sib-txt">Every block in the City of Los Angeles: its sweeping schedule, its meters, and what gets ticketed there.</div></a>
       <a class="sib" href="https://citina.github.io/sf-streets/"><div class="sib-name">SF Streets</div><div class="sib-txt">San Francisco block by block: whether you can park there and for how long, and, on foot, what gets reported to police and how often people walking are hit nearby.</div></a>
       <a class="sib" href="https://citina.github.io/la-streets/"><div class="sib-name">USC Street Parking</div><div class="sib-txt">The streets around USC in more detail: when sweeping tickets land and how often meter officers come by.</div></a>
@@ -516,7 +554,7 @@
 
   <div class="note end">
     <p><b>Not 100% accurate, and not a promise of safety.</b> Built automatically from LAPD's and the state's open data, which miss what isn't reported and can run late. Past reports and crashes don't predict the next one. The explanations are this page's own reading of the data, and we reserve the right to explain it as we see fit.</p>
-    <p><b>What the page loads.</b> The map images come from OpenStreetMap and the street data from this site, which GitHub hosts, one small area at a time, so both can tell roughly which part of the city you're looking at. If you use your location, it moves the map and sets the spot the card counts around; the exact spot isn't sent anywhere or put in the page's link. On a phone, the page also uses the phone's compass to point an arrow the way you're facing; that isn't sent anywhere either. To count visits, the page tells GoatCounter which page you opened, the site that linked here (or that you opened it from your Home Screen), your screen size and any tap on “Add to Home Screen” (on Android, also whether you then installed it). GoatCounter also sees your browser and system and, from your IP address, your country (and state, in the US). It uses no cookies, and it doesn't save your IP address with the counts, though it holds it for 8 hours after your visit to tell repeat visits apart.</p>
+    <p><b>What the page loads.</b> The map images come from OpenStreetMap and the street data from this site, which GitHub hosts, one small area at a time, so both can tell roughly which part of the city you're looking at. If you use your location, it moves the map and sets the spot the card counts around; the exact spot isn't sent anywhere or put in the page's link. On a phone, the page also uses the phone's compass to point an arrow the way you're facing; that isn't sent anywhere either.</p>
   </div>
 </main>
 <div id="tip" hidden></div>
@@ -683,6 +721,12 @@ svg.addEventListener('click',e=>{ if(dragged||!META||vb.w*PX_M>SHOW_M||e.target.
 $('#zin').onclick=()=>zoomAt(0.6,vb.x+vb.w/2,vb.y+vb.h/2);
 $('#zout').onclick=()=>zoomAt(1/0.6,vb.x+vb.w/2,vb.y+vb.h/2);
 $('#zfit').onclick=fitLA;
+// "More sites" (phones) goes to the sister-site cards, and keeps the block or spot in the page's link
+$('#moreSites').onclick=e=>{ e.preventDefault(); $('#sibs').scrollIntoView({behavior:still()?'auto':'smooth'}); };
+// a link to a folded section, or to something inside one, opens it first
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a||a.id==='moreSites') return;
+  const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))), f=t&&t.closest('.secfold');
+  if(f) f.querySelector(':scope>details').open=true; });
 north.onclick=()=>{ const from=rot, t0=performance.now(), now=still();
   const step=t=>{ const k=now?1:Math.min(1,(t-t0)/300); rot=k<1?from*(1-k)*(1-k):0; setVB(); if(k<1) requestAnimationFrame(step); };
   requestAnimationFrame(step); };
@@ -1584,7 +1628,7 @@ function buildSummary(){
   hb($('#hbAct'),Hs.actions); hb($('#hbCause'),Hs.causes.map(([c,v])=>[C.causes[c],v]));
   const [c0,v0]=Hs.causes[0], out=act['Crossing outside a crosswalk']||0;
   $('#sumHow').innerHTML=`<b>Crossing.</b> ${pct(inWalk,n)}% of the people hit were crossing in a crosswalk and ${pct(out,n)}% were crossing outside one. The most common main cause in the crash report: ${esc(C.causes[c0].toLowerCase().replace(/^driver/,'a driver'))} (${num(v0)}, ${pct(v0,n)}%).`;
-  $('#sum').hidden=false; $('#sumWait').hidden=true; $('#sumLink').hidden=false;
+  $('#sum').hidden=false; $('#sumWait').hidden=true;
 }
 // the places table: sorted by the chips, the first ten (six on a phone) until "Show all"
 let placeSort=0, placeAll=false;
