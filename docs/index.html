@@ -41,7 +41,7 @@
     --panel:#1a1a19; --panel-ink:#fcfcfb;
     --sign-red:#c8102e;
     --measure:760px;
-    /* the map stays light in dark mode too, as on LA Street Rules and SF Streets */
+    /* the map stays light in dark mode too, as on LA Street Parking and SF Streets */
     --map-bg:#fcfcfb; --map-line:#7fb2ee; --map-sel:#14140f; --map-halo:rgba(20,20,15,.28); --map-you:#d62828;
     /* the walking map, as on SF Streets: blocks recede, and each layer has its own color */
     --walk-line:#d3ccbf; --people:#9884cc; --drugs:#0b8a7f; --cars:#c07a12; --calls:#2a6fb8; --hit:#2b2622;
@@ -362,7 +362,7 @@
 
 <body>
 <main>
-  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="https://citina.github.io/la-streets/">USC Street Parking</a> · <a class="site" href="https://citina.github.io/la-streets/streets/">LA Street Rules</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <span class="site here" aria-current="page">LA Walking</span></span><span class="end"><span class="upd" id="upd"></span><span class="dot"> · </span><a href="#about">About</a></span></nav>
+  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="https://citina.github.io/la-streets/">USC Street Parking</a> · <a class="site" href="https://citina.github.io/la-streets/streets/">LA Street Parking</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <span class="site here" aria-current="page">LA Walking</span></span><span class="end"><span class="upd" id="upd"></span><span class="dot"> · </span><a href="#about">About</a></span></nav>
 
   <div class="intro">
     <h1>LA Walking</h1>
@@ -507,7 +507,7 @@
     <div class="code"><b>About</b> This page</div>
     <p class="about">Made by Citina Liang with Claude Code in less than a week. The page updates itself weekly. All sources are from official public data. <a href="https://www.linkedin.com/in/citina/">LinkedIn</a> · <a href="https://github.com/citina/la-walking">GitHub</a> · <a href="mailto:citina.liang@gmail.com">citina.liang@gmail.com</a></p>
     <div class="sibs">
-      <a class="sib" href="https://citina.github.io/la-streets/streets/"><div class="sib-name">LA Street Rules</div><div class="sib-txt">Every block in the City of Los Angeles: its sweeping schedule, its meters, and what gets ticketed there.</div></a>
+      <a class="sib" href="https://citina.github.io/la-streets/streets/"><div class="sib-name">LA Street Parking</div><div class="sib-txt">Every block in the City of Los Angeles: its sweeping schedule, its meters, and what gets ticketed there.</div></a>
       <a class="sib" href="https://citina.github.io/sf-streets/"><div class="sib-name">SF Streets</div><div class="sib-txt">San Francisco block by block: whether you can park there and for how long, and, on foot, what gets reported to police and how often people walking are hit nearby.</div></a>
       <a class="sib" href="https://citina.github.io/la-streets/"><div class="sib-name">USC Street Parking</div><div class="sib-txt">The streets around USC in more detail: when sweeping tickets land and how often meter officers come by.</div></a>
       <a class="sib" href="https://citina.github.io/curb-log/"><div class="sib-name">Curb Log</div><div class="sib-txt">Available parking right now on Vermont Ave by W 36th St, and how it usually changes on weekdays, from LADOT's parking sensors.</div></a>
@@ -589,7 +589,7 @@ const TILE_URL=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 let META=null, STREETS=null, HOODS=null, fix=null;
 const cells=new Map();   // cell key -> promise while loading, then {b: blocks, i: intersections}
 
-/* ============ the map, as on LA Street Rules and SF Streets ============ */
+/* ============ the map, as on LA Street Parking and SF Streets ============ */
 const wrap=$('#mapwrap');
 const tileBox=H('div',{className:'tiles'}), tileSvg=S('svg',{'aria-hidden':'true'},tileBox);
 const svg=S('svg',{role:'img','aria-label':'Map of Los Angeles\' neighborhoods and streets'});
@@ -890,7 +890,7 @@ function showMap(){ if(!stacked()) return; const r=wrap.getBoundingClientRect();
 function toCard(){ if(!stacked()) return; const p=$('#panel'); if(p.getBoundingClientRect().top>innerHeight-160) p.scrollIntoView({block:'start',behavior:still()?'auto':'smooth'}); }
 // beside the map: a spot picked while scrolled down a long card left the new card's top above the screen, and a shorter
 // card pulled the stuck map up and away with it; scroll back to the new card's title instead, which leaves the map where
-// stick() keeps it (as on LA Street Rules)
+// stick() keeps it (as on LA Street Parking)
 function cardTop(){ if(stacked()) return; const st=parseFloat($('.mapcol').style.top), t=$('.explorer').getBoundingClientRect().top-(isFinite(st)?st:12);
   if(t<0) scrollBy(0,t); }
 
@@ -981,7 +981,7 @@ function halfHours(places, k, ds='police'){
   places.forEach(p=>p.ev.forEach(([j,d,hh])=>{ if(j===k&&d>=a&&d<=b&&hh<96&&whenOk(hh)) c[hh%48]++; }));
   return c;
 }
-// the half-hour dot chart from LA Street Rules' ticket kinds: a dot for every `per`, stacked up to about ten high
+// the half-hour dot chart from LA Street Parking' ticket kinds: a dot for every `per`, stacked up to about ten high
 function timeDots(host, c, o){
   const mx=Math.max(...c), per=[1,2,5,10,20,50,100,200,500,1000].find(v=>mx/v<=10.5)||2000;
   const Wd=Math.max(260,Math.round(host.clientWidth)||380), cw=Wd/48, rad=Math.min(3.2,cw*.42), step=Math.min(7,rad*2+.8);
@@ -1135,7 +1135,7 @@ async function fillWalk(){
     if(spot.sum&&!spot.told){ spot.told=true; toMapView(); } }
 }
 
-/* ============ neighborhoods (hoods.json, the LA Times' boundaries, from LA Street Rules): picked on the map while the
+/* ============ neighborhoods (hoods.json, the LA Times' boundaries, from LA Street Parking): picked on the map while the
    whole city shows, or by search; closer in, the tag names the one in the middle of the map ============ */
 fetch('hoods.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{
   // each ring: its first point in zoom-17 pixels, then the steps to the next ones
