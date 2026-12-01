@@ -22,9 +22,11 @@
 <!-- Hand-written page (no build step). Its data in data/ is made by analyze_la.py; see PLAN.md for what fills each part and what's still to come. -->
 <!-- Home Screen: the app name, icon and "Add to Home Screen" button (home.js) -->
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/walk-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/walk-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="LA Walking">
 <script src="home.js" data-app="LA Walking" defer></script>
+<!-- Visit counts: GoatCounter, no cookies; the note at the end of the page says so. It comes after home.js, which sets what it records. -->
+<script data-goatcounter="https://citina.goatcounter.com/count" defer src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -514,7 +516,7 @@
 
   <div class="note end">
     <p><b>Not 100% accurate, and not a promise of safety.</b> Built automatically from LAPD's and the state's open data, which miss what isn't reported and can run late. Past reports and crashes don't predict the next one. The explanations are this page's own reading of the data, and we reserve the right to explain it as we see fit.</p>
-    <p><b>What the page loads.</b> The map images come from OpenStreetMap and the street data from this site, which GitHub hosts, one small area at a time, so both can tell roughly which part of the city you're looking at. If you use your location, it moves the map and sets the spot the card counts around; the exact spot isn't sent anywhere or put in the page's link. On a phone, the page also uses the phone's compass to point an arrow the way you're facing; that isn't sent anywhere either.</p>
+    <p><b>What the page loads.</b> The map images come from OpenStreetMap and the street data from this site, which GitHub hosts, one small area at a time, so both can tell roughly which part of the city you're looking at. If you use your location, it moves the map and sets the spot the card counts around; the exact spot isn't sent anywhere or put in the page's link. On a phone, the page also uses the phone's compass to point an arrow the way you're facing; that isn't sent anywhere either. To count visits, the page tells GoatCounter which page you opened, the site that linked here (or that you opened it from your Home Screen), your screen size and any tap on “Add to Home Screen” (on Android, also whether you then installed it). GoatCounter also sees your browser and system and, from your IP address, your country (and state, in the US). It uses no cookies, and it doesn't save your IP address with the counts, though it holds it for 8 hours after your visit to tell repeat visits apart.</p>
   </div>
 </main>
 <div id="tip" hidden></div>
